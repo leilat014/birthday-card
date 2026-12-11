@@ -1,0 +1,70 @@
+.card-scene {
+  perspective: 1200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f0f2f5;
+  cursor: pointer;
+}
+
+.card {
+  position: relative;
+  width: 300px;
+  height: 400px;
+  transition: transform 0.8s ease;
+}
+
+.card.is-open {
+  transform: translateX(150px);
+}
+
+.card-flap {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-origin: left;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 2;
+}
+
+.card.is-open .card-flap {
+  transform: rotateY(-180deg);
+}
+
+.card-front,
+.card-inside-left,
+.card-inside-right {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden; 
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.card-front {
+  background: linear-gradient(135deg, #6e8efb, #2b19ac);
+  color: white;
+}
+
+.card-inside-left {
+  background: #ffffff;
+  color: #333;
+  transform: rotateY(180deg);
+  border-right: 1px solid #eee;
+}
+
+.card-inside-right {
+  background: #ffffff;
+  color: #333;
+  z-index: 1;
+}
